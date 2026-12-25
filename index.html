@@ -164,6 +164,12 @@
     pointer-events: auto;
   }
 
+  .home-header a,
+  .page-monogram,
+  .main-nav a {
+    cursor: pointer;
+  }
+
   .wordmark {
     display: inline-grid;
     gap: 5px;
@@ -1054,11 +1060,11 @@
      ========================================================= -->
 <section id="home" class="view home" aria-label="Home">
   <header class="home-header">
-    <a class="wordmark" href="#home" data-route="home" aria-label="Anu Avanthika M Home">
+    <a class="wordmark" role="button" tabindex="0" data-route="home" aria-label="Anu Avanthika M Home">
       <span class="brand-name">Anu</span>
       <span class="brand-surname">Avanthika</span>
     </a>
-    <a class="top-booking" href="#contact" data-route="contact">
+    <a class="top-booking" role="button" tabindex="0" data-route="contact">
       <span>Bookings</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
     </a>
@@ -1088,7 +1094,7 @@
      GALLERY VIEW
      ========================================================= -->
 <section id="gallery" class="view gallery-view" aria-label="Gallery" hidden>
-  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+  <a class="page-monogram" role="button" tabindex="0" data-route="home" aria-label="Home">AA</a>
 
   <div class="gallery-filters" role="tablist" aria-label="Filter gallery">
     <button type="button" role="tab" class="active" aria-selected="true" data-cat="editorial">Editorial</button>
@@ -1120,7 +1126,7 @@
      DIGITALS VIEW
      ========================================================= -->
 <section id="digitals" class="view digitals-view" aria-label="Digitals and measurements" hidden>
-  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+  <a class="page-monogram" role="button" tabindex="0" data-route="home" aria-label="Home">AA</a>
 
   <div class="pdf-actions-top">
     <button type="button" class="pdf-btn" id="printCompBtn">
@@ -1173,7 +1179,7 @@
      CONTACT VIEW
      ========================================================= -->
 <section id="contact" class="view contact-view" aria-label="Bookings and contact" hidden>
-  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+  <a class="page-monogram" role="button" tabindex="0" data-route="home" aria-label="Home">AA</a>
 
   <div class="pdf-actions-top">
     <button type="button" class="pdf-btn" id="contactPrintBtn">
@@ -1221,10 +1227,10 @@
 <footer class="site-footer">© 2026 Anu Avanthika M</footer>
 
 <nav class="main-nav" aria-label="Main navigation">
-  <a href="#home" data-route="home" class="active" aria-current="page">Home</a>
-  <a href="#gallery" data-route="gallery">Gallery</a>
-  <a href="#digitals" data-route="digitals">Digitals</a>
-  <a href="#contact" data-route="contact">Contact</a>
+  <a role="button" tabindex="0" data-route="home" class="active" aria-current="page">Home</a>
+  <a role="button" tabindex="0" data-route="gallery">Gallery</a>
+  <a role="button" tabindex="0" data-route="digitals">Digitals</a>
+  <a role="button" tabindex="0" data-route="contact">Contact</a>
 </nav>
 
 <!-- Dark Fullscreen Media Lightbox -->
@@ -1242,7 +1248,7 @@
 
   <div class="viewer-stage" id="viewerStage">
     <img id="viewerImg" src="" alt="" hidden>
-    <video id="viewerVideo" src="" controls playsinline loop hidden></video>
+    <video id="viewerVideo" src="" controls playsinline loop controlsList="nodownload" disablePictureInPicture hidden></video>
   </div>
 
   <div class="viewer-bottom">
@@ -1335,7 +1341,7 @@
   var routes = ['home', 'gallery', 'digitals', 'contact'];
   var navLinks = document.querySelectorAll('.main-nav a');
 
-  function showRoute(route, pushHash) {
+  function showRoute(route) {
     if (routes.indexOf(route) === -1) route = 'home';
     document.body.setAttribute('data-page', route);
     routes.forEach(function (r) {
@@ -1347,8 +1353,8 @@
       if (active) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (pushHash && location.hash !== '#' + route) {
-      history.pushState(null, '', '#' + route);
+    if (location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
     }
     if (route === 'home') homeOrbit.resize();
     if (route === 'gallery') galleryOrbit.resize();
@@ -1358,12 +1364,30 @@
   document.querySelectorAll('[data-route]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      showRoute(el.getAttribute('data-route'), true);
+      showRoute(el.getAttribute('data-route'));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showRoute(el.getAttribute('data-route'));
+      }
     });
   });
 
   window.addEventListener('popstate', function () {
-    showRoute(location.hash.replace('#', '') || 'home', false);
+    showRoute(location.hash.replace('#', '') || 'home');
+  });
+
+  /* Prevent right-click and dragging on portfolio images & videos */
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest('img, video, .orbit-card, .digitals-frame, .contact-image, .viewer-stage')) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+      e.preventDefault();
+    }
   });
 
   /* ---------------------------------------------------------
@@ -1396,11 +1420,21 @@
           v.src = item.src;
           if (item.poster) v.poster = item.poster;
           v.muted = true;
+          v.defaultMuted = true;
           v.loop = true;
           v.playsInline = true;
           v.preload = 'metadata';
-          v.autoplay = !reducedMotion;
+          v.setAttribute('muted', '');
+          v.setAttribute('playsinline', '');
+          v.setAttribute('loop', '');
+          if (!reducedMotion) {
+            v.autoplay = true;
+            v.setAttribute('autoplay', '');
+          }
           btn.appendChild(v);
+          if (!reducedMotion) {
+            v.play().catch(function () {});
+          }
           var badge = document.createElement('span');
           badge.className = 'video-badge';
           badge.textContent = 'Film';
@@ -1410,7 +1444,7 @@
           img.src = item.src;
           img.alt = item.alt;
           img.draggable = false;
-          img.loading = idx < 4 ? 'eager' : 'lazy';
+          img.loading = 'eager';
           img.decoding = 'async';
           btn.appendChild(img);
         }
@@ -1735,6 +1769,20 @@
   var viewerList = [];
   var viewerPos = 0;
 
+  function setOrbitVideosPaused(paused) {
+    document.querySelectorAll('.orbit-card video').forEach(function (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      if (paused) {
+        v.pause();
+      } else if (!reducedMotion) {
+        v.play().catch(function () {});
+      }
+    });
+  }
+
+  var autoplayFallbackMuted = false;
+
   function renderViewer() {
     var item = viewerList[viewerPos];
     if (!item) return;
@@ -1742,15 +1790,28 @@
     viewerCaption.textContent = item.title;
 
     if (item.type === 'video') {
+      setOrbitVideosPaused(true);
+      autoplayFallbackMuted = false;
       viewerImg.hidden = true;
       viewerVideo.hidden = false;
       viewerVideo.src = item.src;
       if (item.poster) viewerVideo.poster = item.poster;
-      viewerVideo.play().catch(function () {});
+      viewerVideo.muted = false;
+      viewerVideo.defaultMuted = false;
+      viewerVideo.volume = 1;
+      viewerVideo.play().catch(function () {
+        /* Fallback to muted playback if browser blocks unmuted autoplay */
+        autoplayFallbackMuted = true;
+        viewerVideo.muted = true;
+        viewerVideo.play().catch(function () {});
+      });
     } else {
+      autoplayFallbackMuted = false;
       viewerVideo.pause();
+      viewerVideo.muted = true;
       viewerVideo.hidden = true;
       viewerVideo.removeAttribute('src');
+      viewerVideo.load();
       viewerImg.hidden = false;
       viewerImg.src = item.src;
       viewerImg.alt = item.alt;
@@ -1766,10 +1827,27 @@
   }
 
   function closeViewer() {
+    autoplayFallbackMuted = false;
     viewerVideo.pause();
+    viewerVideo.muted = true;
+    viewerVideo.removeAttribute('src');
+    viewerVideo.load();
+    setOrbitVideosPaused(false);
     if (typeof viewer.close === 'function') viewer.close();
     else viewer.removeAttribute('open');
   }
+
+  viewerVideo.addEventListener('pause', function () {
+    viewerVideo.muted = true;
+    autoplayFallbackMuted = false;
+  });
+
+  viewerVideo.addEventListener('play', function () {
+    if (!autoplayFallbackMuted) {
+      viewerVideo.muted = false;
+      viewerVideo.volume = 1;
+    }
+  });
 
   document.getElementById('viewerClose').addEventListener('click', closeViewer);
   document.getElementById('viewerPrev').addEventListener('click', function () {
@@ -1787,7 +1865,11 @@
     if (e.key === 'ArrowLeft')  { viewerPos = (viewerPos - 1 + viewerList.length) % viewerList.length; renderViewer(); }
     if (e.key === 'ArrowRight') { viewerPos = (viewerPos + 1) % viewerList.length; renderViewer(); }
   });
-  viewer.addEventListener('close', function () { viewerVideo.pause(); });
+  viewer.addEventListener('close', function () {
+    viewerVideo.pause();
+    viewerVideo.muted = true;
+    setOrbitVideosPaused(false);
+  });
 
   /* Initial route */
   showRoute(location.hash.replace('#', '') || 'home', false);
