@@ -1,0 +1,1797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f1eb">
+<title>Anu Avanthika M — Model &amp; Portfolio</title>
+<meta name="description" content="Anu Avanthika M — fashion, commercial, and traditional model with a background in computer science engineering and an MBA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap">
+<style>
+  :root {
+    --paper: #f2f1eb;
+    --ink: #24251f;
+    --muted: #66665c;
+    --line: #cecec4;
+    --dock-border: #d5d5ca;
+    --accent: #777e4c;
+    --viewer-bg: #191b17;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --edge: clamp(20px, 3.2vw, 44px);
+    --header-h: 92px;
+    --dock-h: 112px;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body[data-page="digitals"],
+  body[data-page="contact"] {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #d5d9bf;
+    color: var(--ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  button:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  .orbit-stage:focus-visible,
+  .digitals-stage:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    display: block;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .view {
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  .view[hidden] {
+    display: none !important;
+  }
+
+  /* =========================================================
+     Monogram (Top-left on sub-views)
+     ========================================================= */
+  .page-monogram {
+    position: fixed;
+    top: 26px;
+    left: var(--edge);
+    z-index: 30;
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--ink);
+    transition: opacity .2s ease;
+  }
+
+  .page-monogram:hover {
+    opacity: .65;
+  }
+
+  /* =========================================================
+     HOME: Centered Italiana Identity + 3D Curved Orbit Strip
+     ========================================================= */
+  .home {
+    height: 100svh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .home-header {
+    position: fixed;
+    top: 22px;
+    left: var(--edge);
+    right: var(--edge);
+    z-index: 25;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .home-header a {
+    pointer-events: auto;
+  }
+
+  .wordmark {
+    display: inline-grid;
+    gap: 5px;
+    color: var(--ink);
+  }
+
+  .brand-name {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 42px;
+    line-height: .88;
+    letter-spacing: -0.025em;
+  }
+
+  .brand-surname {
+    font-size: 8px;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+
+  .top-booking {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    min-height: 36px;
+    margin-top: 4px;
+    color: var(--ink);
+  }
+
+  .top-booking:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .top-booking svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .home-identity {
+    position: absolute;
+    top: clamp(78px, 11vh, 116px);
+    left: var(--edge);
+    right: var(--edge);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .home-identity h1 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(46px, 6.2vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .home-profession {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .home-profession span {
+    margin: 0 8px;
+    color: var(--muted);
+  }
+
+  .home-location {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* 3D Perspective Orbit Stage (Shared by Home & Gallery) */
+  .orbit-stage {
+    position: absolute;
+    inset: 0;
+    top: clamp(210px, 31vh, 275px);
+    bottom: var(--dock-h);
+    overflow: hidden;
+    perspective: 1400px;
+    perspective-origin: 50% 48%;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .orbit-stage.is-dragging,
+  .orbit-stage.is-dragging .orbit-card {
+    cursor: grabbing;
+  }
+
+  .orbit-scene {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  .orbit-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(210px, 21vw, 310px);
+    aspect-ratio: 4 / 5;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    cursor: pointer;
+    pointer-events: auto;
+    background: #e7e5dc;
+    overflow: visible;
+    text-align: left;
+  }
+
+  .orbit-card img,
+  .orbit-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  .orbit-card .card-label {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -24px;
+    font-size: 10px;
+    letter-spacing: .05em;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+
+  .orbit-card .video-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(25, 27, 23, .72);
+    color: var(--paper);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .home-orbit .orbit-card .card-label {
+    display: none;
+  }
+
+  .orbit-controls {
+    position: absolute;
+    right: var(--edge);
+    bottom: 84px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .circle-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .circle-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .circle-btn:not(:disabled):hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+  }
+
+  /* =========================================================
+     GALLERY: Monogram + Filter Tabs + 3D Category Orbit
+     ========================================================= */
+  .gallery-view {
+    height: 100svh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gallery-filters {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 28;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 30px);
+    white-space: nowrap;
+  }
+
+  .gallery-filters button {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0;
+    min-height: 36px;
+    position: relative;
+    transition: color 160ms ease;
+  }
+
+  .gallery-filters button:hover {
+    color: var(--ink);
+  }
+
+  .gallery-filters button.active {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+    text-decoration-thickness: 1px;
+  }
+
+  .gallery-orbit {
+    top: 96px;
+    bottom: 138px;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 92px;
+    left: var(--edge);
+    z-index: 18;
+    pointer-events: none;
+    max-width: 48vw;
+  }
+
+  .gallery-caption strong {
+    display: block;
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.1;
+  }
+
+  .gallery-caption span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+
+  /* =========================================================
+     DIGITALS: Clean Portrait Carousel + Agency Spec Sheet
+     ========================================================= */
+  .digitals-view {
+    min-height: 100svh;
+    padding: 96px var(--edge) 128px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(36px, 6vw, 88px);
+    align-items: center;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .pdf-actions-top {
+    position: fixed;
+    top: 26px;
+    right: var(--edge);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 12px;
+    color: var(--ink);
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .pdf-btn:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .pdf-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .digitals-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .digitals-frame {
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 4 / 5;
+    background: #e7e5dc;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .digital-slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .digital-slide[hidden] {
+    display: none;
+  }
+
+  .digital-slide button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+
+  .digital-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    display: block;
+  }
+
+  .digitals-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .digitals-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .digitals-pagination button {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 6px 4px;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms, border-color 150ms;
+  }
+
+  .digitals-pagination button[aria-current="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .digitals-details h1 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(46px, 5.4vw, 82px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+
+  .digitals-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .unit-bar {
+    display: inline-flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .unit-bar button {
+    font-size: 12px;
+    color: var(--muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+  }
+
+  .unit-bar button.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .digital-facts {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .digital-facts div {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-right: 22px;
+    gap: 12px;
+  }
+
+  .digital-facts dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .digital-facts dd {
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .edu-block {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .edu-block strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     CONTACT: Iconic Tilted B&W Portrait + Editorial Bookings
+     ========================================================= */
+  .contact-view {
+    min-height: 100svh;
+    padding: 112px clamp(28px, 8vw, 140px) 130px;
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: clamp(44px, 9vw, 120px);
+    align-items: center;
+  }
+
+  .contact-image {
+    aspect-ratio: 4 / 5;
+    max-height: 540px;
+    width: 100%;
+    position: relative;
+    transform: rotate(-4deg);
+    background: #e7e5dc;
+    justify-self: center;
+  }
+
+  .contact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    filter: grayscale(1);
+    display: block;
+  }
+
+  .contact-image span {
+    position: absolute;
+    bottom: -24px;
+    left: 0;
+    font-size: 9px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-copy h1 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(50px, 6.2vw, 96px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .contact-base {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 28px;
+    max-width: 44ch;
+  }
+
+  .contact-email {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(14px, 1.5vw, 21px);
+    transition: color 160ms ease, border-color 160ms ease;
+    max-width: 520px;
+  }
+
+  .contact-email:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .contact-email svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  .text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms, border-color 150ms;
+  }
+
+  .text-action:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .text-action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .copy-feedback {
+    font-size: 11px;
+    color: var(--accent);
+    min-height: 18px;
+    margin-top: 10px;
+  }
+
+  .contact-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .contact-ig:hover {
+    color: var(--accent);
+  }
+
+  .contact-ig svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* =========================================================
+     Floating Bottom Pill Navigation & Copyright
+     ========================================================= */
+  .main-nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    padding: 0 10px;
+    border: 1px solid var(--dock-border);
+    border-radius: 50px;
+  }
+
+  .main-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+    position: relative;
+    transition: color 150ms ease;
+    white-space: nowrap;
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: var(--ink);
+  }
+
+  .main-nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 3px;
+    height: 3px;
+    margin-left: -1.5px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+
+  .site-footer {
+    position: fixed;
+    bottom: 34px;
+    left: var(--edge);
+    font-size: 9px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     Dark Fullscreen Photo / Film Lightbox
+     ========================================================= */
+  dialog.viewer {
+    border: 0;
+    background: var(--viewer-bg);
+    color: var(--paper);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  dialog.viewer::backdrop {
+    background: var(--viewer-bg);
+  }
+
+  dialog.viewer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .viewer-top {
+    height: 68px;
+    padding: 0 var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    flex: none;
+  }
+
+  .viewer-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .viewer-mono {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 24px;
+    letter-spacing: -0.05em;
+  }
+
+  .viewer-index {
+    color: rgba(242, 241, 235, .65);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .viewer-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    min-height: 40px;
+    color: var(--paper);
+  }
+
+  .viewer-close:hover {
+    opacity: .72;
+  }
+
+  .viewer-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px var(--edge);
+    position: relative;
+  }
+
+  .viewer-stage img,
+  .viewer-stage video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .viewer-stage img[hidden],
+  .viewer-stage video[hidden] {
+    display: none;
+  }
+
+  .viewer-bottom {
+    height: 76px;
+    padding: 0 var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex: none;
+  }
+
+  .viewer-caption {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--paper);
+  }
+
+  .viewer-arrows {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .viewer-arrows button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 241, 235, .28);
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    transition: background 150ms, border-color 150ms;
+  }
+
+  .viewer-arrows button:hover {
+    background: rgba(242, 241, 235, .14);
+    border-color: var(--paper);
+  }
+
+  /* =========================================================
+     Responsive
+     ========================================================= */
+  @media (max-width: 820px) {
+    .digitals-view {
+      grid-template-columns: 1fr;
+      padding-top: 88px;
+      gap: 32px;
+    }
+
+    .digitals-frame {
+      max-width: 360px;
+    }
+
+    .contact-view {
+      grid-template-columns: 1fr;
+      padding: 104px 28px 136px;
+      gap: 48px;
+    }
+
+    .contact-image {
+      max-width: 280px;
+      justify-self: start;
+      margin-left: 10px;
+    }
+
+    .site-footer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-name {
+      font-size: 34px;
+    }
+
+    .home-identity {
+      top: 82px;
+    }
+
+    .home-identity h1 {
+      font-size: clamp(38px, 11vw, 56px);
+    }
+
+    .orbit-stage {
+      top: 215px;
+      bottom: 138px;
+    }
+
+    .orbit-card {
+      width: min(64vw, 248px);
+    }
+
+    .orbit-controls {
+      bottom: 84px;
+    }
+
+    .gallery-filters {
+      top: 72px;
+      gap: 16px;
+    }
+
+    .gallery-orbit {
+      top: 120px;
+      bottom: 152px;
+    }
+
+    .gallery-caption {
+      bottom: 92px;
+      max-width: 56vw;
+    }
+
+    .main-nav {
+      bottom: 18px;
+      gap: 2px;
+      padding: 0 8px;
+    }
+
+    .main-nav a {
+      padding: 0 11px;
+      font-size: 13px;
+    }
+
+    .digital-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body {
+      overflow: visible !important;
+      background: #fff;
+      color: #000;
+    }
+    .view[hidden] { display: none !important; }
+    .main-nav, .site-footer, .pdf-actions-top, .digitals-controls, .page-monogram, .orbit-controls, .home-header {
+      display: none !important;
+    }
+    .digitals-view {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body data-page="home">
+
+<!-- =========================================================
+     HOME VIEW
+     ========================================================= -->
+<section id="home" class="view home" aria-label="Home">
+  <header class="home-header">
+    <a class="wordmark" href="#home" data-route="home" aria-label="Anu Avanthika M Home">
+      <span class="brand-name">Anu</span>
+      <span class="brand-surname">Avanthika</span>
+    </a>
+    <a class="top-booking" href="#contact" data-route="contact">
+      <span>Bookings</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+    </a>
+  </header>
+
+  <div class="home-identity">
+    <h1>Anu Avanthika M</h1>
+    <p class="home-profession">Model <span aria-hidden="true">·</span> Engineer <span aria-hidden="true">·</span> MBA</p>
+    <p class="home-location">India · Available for Editorial &amp; Commercial Shoots</p>
+  </div>
+
+  <div class="orbit-stage home-orbit" id="homeStage" tabindex="0" role="region" aria-label="Featured photographs and motion reel">
+    <div class="orbit-scene" id="homeScene"></div>
+  </div>
+
+  <div class="orbit-controls">
+    <button type="button" class="circle-btn" id="homePrev" aria-label="Previous featured work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="circle-btn" id="homeNext" aria-label="Next featured work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- =========================================================
+     GALLERY VIEW
+     ========================================================= -->
+<section id="gallery" class="view gallery-view" aria-label="Gallery" hidden>
+  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+
+  <div class="gallery-filters" role="tablist" aria-label="Filter gallery">
+    <button type="button" role="tab" class="active" aria-selected="true" data-cat="editorial">Editorial</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="monochrome">Monochrome</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="traditional">Traditional</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="videos">Videos</button>
+  </div>
+
+  <div class="orbit-stage gallery-orbit" id="galleryStage" tabindex="0" role="region" aria-label="Filtered portfolio carousel">
+    <div class="orbit-scene" id="galleryScene"></div>
+  </div>
+
+  <div class="gallery-caption" aria-live="polite">
+    <strong id="galleryTitle">Editorial — 01</strong>
+    <span id="galleryCount">01 / 06</span>
+  </div>
+
+  <div class="orbit-controls">
+    <button type="button" class="circle-btn" id="galleryPrev" aria-label="Previous photograph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="circle-btn" id="galleryNext" aria-label="Next photograph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- =========================================================
+     DIGITALS VIEW
+     ========================================================= -->
+<section id="digitals" class="view digitals-view" aria-label="Digitals and measurements" hidden>
+  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+
+  <div class="pdf-actions-top">
+    <button type="button" class="pdf-btn" id="printCompBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+      <span>Print comp card</span>
+    </button>
+  </div>
+
+  <div class="digitals-stage">
+    <div class="digitals-frame" id="digitalsFrame"></div>
+    <div class="digitals-controls">
+      <button type="button" class="circle-btn" id="digitalPrev" aria-label="Previous digital">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+      </button>
+      <div class="digitals-pagination" id="digitalPagination" aria-label="Choose a digital"></div>
+      <button type="button" class="circle-btn" id="digitalNext" aria-label="Next digital">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="digitals-details">
+    <h1>Digitals</h1>
+    <p class="digitals-sub">Unretouched reference frames and measurements.</p>
+
+    <div class="unit-bar" role="group" aria-label="Measurement units">
+      <button type="button" id="unitMet" class="active">Metric</button>
+      <button type="button" id="unitImp">Imperial</button>
+    </div>
+
+    <dl class="digital-facts" id="digitalFacts">
+      <div><dt>Height</dt><dd data-met="175 cm" data-imp="5′9″">175 cm</dd></div>
+      <div><dt>Bust</dt><dd data-met="86 cm" data-imp="34″">86 cm</dd></div>
+      <div><dt>Waist</dt><dd data-met="66 cm" data-imp="26″">66 cm</dd></div>
+      <div><dt>Hips</dt><dd data-met="91 cm" data-imp="36″">91 cm</dd></div>
+      <div><dt>Shoe</dt><dd data-met="39 EU" data-imp="US 8">39 EU</dd></div>
+      <div><dt>Hair</dt><dd>Black</dd></div>
+      <div><dt>Eyes</dt><dd>Dark brown</dd></div>
+      <div><dt>Dress</dt><dd data-met="S / 36" data-imp="US 4">S / 36</dd></div>
+    </dl>
+
+    <div class="edu-block">
+      <p><strong>M.B.A.</strong> — Business Administration &amp; Brand Strategy</p>
+      <p><strong>B.E.</strong> — Computer Science Engineering</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT VIEW
+     ========================================================= -->
+<section id="contact" class="view contact-view" aria-label="Bookings and contact" hidden>
+  <a class="page-monogram" href="#home" data-route="home" aria-label="Home">AA</a>
+
+  <div class="pdf-actions-top">
+    <button type="button" class="pdf-btn" id="contactPrintBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+      <span>Comp card PDF</span>
+    </button>
+  </div>
+
+  <div class="contact-image">
+    <img src="assets/photo-22.jpg" alt="Black and white portrait of Anu Avanthika M beside patterned curtain" loading="lazy" decoding="async">
+    <span>Anu Avanthika M</span>
+  </div>
+
+  <div class="contact-copy">
+    <h1>Bookings</h1>
+    <p class="contact-base">Available for editorial features, commercial campaigns, traditional wear lookbooks, and runway bookings. Direct inquiries usually receive a reply within 24 hours.</p>
+
+    <a class="contact-email" href="mailto:hello@anuavanthika.com?subject=Booking%20enquiry%20%E2%80%94%20Anu%20Avanthika%20M">
+      <span id="emailValue">hello@anuavanthika.com</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+    </a>
+
+    <div class="contact-actions">
+      <button type="button" class="text-action" id="copyEmailBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg>
+        <span id="copyLabel">Copy email</span>
+      </button>
+
+      <button type="button" class="text-action" id="saveVcfBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+        <span>Save contact</span>
+      </button>
+    </div>
+
+    <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+
+    <a class="contact-ig" href="https://www.instagram.com/__.anu_avanthika.__/" target="_blank" rel="me noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.45" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>@__.anu_avanthika.__</span>
+    </a>
+  </div>
+</section>
+
+<!-- Fixed Copyright & Floating Pill Dock -->
+<footer class="site-footer">© 2026 Anu Avanthika M</footer>
+
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="#home" data-route="home" class="active" aria-current="page">Home</a>
+  <a href="#gallery" data-route="gallery">Gallery</a>
+  <a href="#digitals" data-route="digitals">Digitals</a>
+  <a href="#contact" data-route="contact">Contact</a>
+</nav>
+
+<!-- Dark Fullscreen Media Lightbox -->
+<dialog id="viewer" class="viewer" aria-label="Media viewer">
+  <div class="viewer-top">
+    <div class="viewer-meta">
+      <span class="viewer-mono">AA</span>
+      <span class="viewer-index" id="viewerIndex">01 / 01</span>
+    </div>
+    <button type="button" class="viewer-close" id="viewerClose" aria-label="Close viewer">
+      <span>Close</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="viewer-stage" id="viewerStage">
+    <img id="viewerImg" src="" alt="" hidden>
+    <video id="viewerVideo" src="" controls playsinline loop hidden></video>
+  </div>
+
+  <div class="viewer-bottom">
+    <span class="viewer-caption" id="viewerCaption"></span>
+    <div class="viewer-arrows">
+      <button type="button" id="viewerPrev" aria-label="Previous item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+      </button>
+      <button type="button" id="viewerNext" aria-label="Next item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------
+     1. MEDIA CATALOG (All 29 real files from assets/)
+     --------------------------------------------------------- */
+  var homeMedia = [
+    { type: 'image', src: 'assets/photo-20.jpg',  title: 'Monochrome — 06',  alt: 'High-contrast monochrome portrait with eyes closed and jhumkas' },
+    { type: 'image', src: 'assets/photo-22.jpg',  title: 'Monochrome — 08',  alt: 'Black and white half-face portrait beside patterned curtain' },
+    { type: 'video', src: 'assets/reel-02.mp4',   poster: 'assets/photo-25.jpg', title: 'Motion Reel — 02', alt: 'Anu Avanthika M motion reel 02' },
+    { type: 'image', src: 'assets/photo-25.jpg',  title: 'Traditional — 10', alt: 'Warm film-grain portrait in floral saree and brocade blouse' },
+    { type: 'image', src: 'assets/photo-21.jpg',  title: 'Monochrome — 07',  alt: 'Low-key monochrome portrait with emerald ring accent' },
+    { type: 'image', src: 'assets/photo-23.jpg',  title: 'Monochrome — 09',  alt: 'Grainy film monochrome portrait with arms raised' },
+    { type: 'video', src: 'assets/reel-01.mp4',   poster: 'assets/photo-11.jpg', title: 'Motion Reel — 01', alt: 'Anu Avanthika M motion reel 01' },
+    { type: 'image', src: 'assets/photo-18.webp', title: 'Traditional — 07', alt: 'Anu Avanthika M in a yellow and pink saree outdoors' },
+    { type: 'image', src: 'assets/photo-26.jpg',  title: 'Monochrome — 10',  alt: 'Grainy monochrome portrait resting with bangles' },
+    { type: 'video', src: 'assets/reel-03.mp4',   poster: 'assets/photo-20.jpg', title: 'Motion Reel — 03', alt: 'Anu Avanthika M motion reel 03' },
+    { type: 'image', src: 'assets/photo-24.jpg',  title: 'Traditional — 09', alt: 'Editorial triptych collage of monochrome saree portraits' },
+    { type: 'image', src: 'assets/photo-11.jpg',  title: 'Editorial — 02',   alt: 'Evening outdoor editorial portrait in black dress' }
+  ];
+
+  var galleryCatalog = {
+    editorial: [
+      { type: 'image', src: 'assets/photo-10.jpg', title: 'Editorial — 01', alt: 'Full-length black dress editorial outdoors' },
+      { type: 'image', src: 'assets/photo-11.jpg', title: 'Editorial — 02', alt: 'Evening editorial portrait with headlights' },
+      { type: 'image', src: 'assets/photo-12.jpg', title: 'Editorial — 03', alt: 'Three-quarter dusk editorial shot' },
+      { type: 'image', src: 'assets/photo-13.jpg', title: 'Editorial — 04', alt: 'Car window close-up wearing sunglasses' },
+      { type: 'image', src: 'assets/photo-14.jpg', title: 'Editorial — 05', alt: 'Outdoor black dress campaign frame' },
+      { type: 'image', src: 'assets/photo-15.jpg', title: 'Editorial — 06', alt: 'Dusk portrait from editorial series' }
+    ],
+    monochrome: [
+      { type: 'image', src: 'assets/photo-20.jpg',  title: 'Monochrome — 01', alt: 'High-contrast monochrome portrait with eyes closed and jhumkas' },
+      { type: 'image', src: 'assets/photo-21.jpg',  title: 'Monochrome — 02', alt: 'Low-key monochrome portrait with emerald ring accent' },
+      { type: 'image', src: 'assets/photo-22.jpg',  title: 'Monochrome — 03', alt: 'Half-face monochrome portrait beside patterned curtain' },
+      { type: 'image', src: 'assets/photo-23.jpg',  title: 'Monochrome — 04', alt: 'Grainy film monochrome portrait with arms raised' },
+      { type: 'image', src: 'assets/photo-26.jpg',  title: 'Monochrome — 05', alt: 'Grainy monochrome portrait resting with bangles' },
+      { type: 'image', src: 'assets/photo-01.webp', title: 'Monochrome — 06', alt: 'Wide black and white portrait on road' },
+      { type: 'image', src: 'assets/photo-02.webp', title: 'Monochrome — 07', alt: 'Close black and white portrait' },
+      { type: 'image', src: 'assets/photo-03.webp', title: 'Monochrome — 08', alt: 'Black and white outdoor frame' },
+      { type: 'image', src: 'assets/photo-04.webp', title: 'Monochrome — 09', alt: 'Natural daylight monochrome portrait' },
+      { type: 'image', src: 'assets/photo-05.webp', title: 'Monochrome — 10', alt: 'Closing monochrome outdoor frame' }
+    ],
+    traditional: [
+      { type: 'image', src: 'assets/photo-25.jpg',  title: 'Traditional — 01', alt: 'Warm film-grain portrait in floral saree and brocade blouse' },
+      { type: 'image', src: 'assets/photo-24.jpg',  title: 'Traditional — 02', alt: 'Editorial triptych collage of monochrome saree portraits' },
+      { type: 'image', src: 'assets/photo-06.webp', title: 'Traditional — 03', alt: 'Lavender embroidered kurta portrait' },
+      { type: 'image', src: 'assets/photo-07.webp', title: 'Traditional — 04', alt: 'Studio portrait in lilac traditional attire' },
+      { type: 'image', src: 'assets/photo-08.webp', title: 'Traditional — 05', alt: 'Traditional portrait with embroidered dupatta' },
+      { type: 'image', src: 'assets/photo-09.webp', title: 'Traditional — 06', alt: 'Close-up embroidery and jewelry detail' },
+      { type: 'image', src: 'assets/photo-16.webp', title: 'Traditional — 07', alt: 'Side profile outdoor silk saree portrait' },
+      { type: 'image', src: 'assets/photo-17.webp', title: 'Traditional — 08', alt: 'Outdoor saree portrait in daylight' },
+      { type: 'image', src: 'assets/photo-18.webp', title: 'Traditional — 09', alt: 'Upward gaze in yellow and pink saree' },
+      { type: 'image', src: 'assets/photo-19.webp', title: 'Traditional — 10', alt: 'Closing outdoor saree portrait' }
+    ],
+    videos: [
+      { type: 'video', src: 'assets/reel-01.mp4', poster: 'assets/photo-11.jpg', title: 'Motion Reel — 01', alt: 'Anu Avanthika M motion reel 01' },
+      { type: 'video', src: 'assets/reel-02.mp4', poster: 'assets/photo-25.jpg', title: 'Motion Reel — 02', alt: 'Anu Avanthika M motion reel 02' },
+      { type: 'video', src: 'assets/reel-03.mp4', poster: 'assets/photo-20.jpg', title: 'Motion Reel — 03', alt: 'Anu Avanthika M motion reel 03' }
+    ]
+  };
+
+  var digitalsMedia = [
+    { type: 'image', src: 'assets/photo-02.webp', title: 'Digital 01', alt: 'Anu Avanthika M — front-facing monochrome portrait' },
+    { type: 'image', src: 'assets/photo-18.webp', title: 'Digital 02', alt: 'Anu Avanthika M — side-angled natural light portrait' },
+    { type: 'image', src: 'assets/photo-06.webp', title: 'Digital 03', alt: 'Anu Avanthika M — studio lighting portrait' },
+    { type: 'image', src: 'assets/photo-11.jpg',  title: 'Digital 04', alt: 'Anu Avanthika M — full-length standing frame' }
+  ];
+
+  /* ---------------------------------------------------------
+     2. VIEW ROUTING (Hash-based SPA)
+     --------------------------------------------------------- */
+  var routes = ['home', 'gallery', 'digitals', 'contact'];
+  var navLinks = document.querySelectorAll('.main-nav a');
+
+  function showRoute(route, pushHash) {
+    if (routes.indexOf(route) === -1) route = 'home';
+    document.body.setAttribute('data-page', route);
+    routes.forEach(function (r) {
+      document.getElementById(r).hidden = (r !== route);
+    });
+    navLinks.forEach(function (a) {
+      var active = a.getAttribute('data-route') === route;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (pushHash && location.hash !== '#' + route) {
+      history.pushState(null, '', '#' + route);
+    }
+    if (route === 'home') homeOrbit.resize();
+    if (route === 'gallery') galleryOrbit.resize();
+    if (route === 'digitals' || route === 'contact') window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('[data-route]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showRoute(el.getAttribute('data-route'), true);
+    });
+  });
+
+  window.addEventListener('popstate', function () {
+    showRoute(location.hash.replace('#', '') || 'home', false);
+  });
+
+  /* ---------------------------------------------------------
+     3. REUSABLE 3D CURVED ORBIT CAROUSEL
+     --------------------------------------------------------- */
+  function createOrbit(stageEl, sceneEl, opts) {
+    var items = [];
+    var cards = [];
+    var target = 0;
+    var current = 0;
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartPos = 0;
+    var dragMoved = 0;
+    var rafId = null;
+
+    function buildCards(list) {
+      items = list;
+      sceneEl.innerHTML = '';
+      target = 0;
+      current = 0;
+      cards = list.map(function (item, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'orbit-card';
+        btn.setAttribute('aria-label', 'Open ' + item.title);
+
+        if (item.type === 'video') {
+          var v = document.createElement('video');
+          v.src = item.src;
+          if (item.poster) v.poster = item.poster;
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.preload = 'metadata';
+          v.autoplay = !reducedMotion;
+          btn.appendChild(v);
+          var badge = document.createElement('span');
+          badge.className = 'video-badge';
+          badge.textContent = 'Film';
+          btn.appendChild(badge);
+        } else {
+          var img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.alt;
+          img.draggable = false;
+          img.loading = idx < 4 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          btn.appendChild(img);
+        }
+
+        var cap = document.createElement('span');
+        cap.className = 'card-label';
+        cap.textContent = item.title;
+        btn.appendChild(cap);
+
+        btn.addEventListener('click', function () {
+          if (dragMoved > 6) return;
+          var activeIdx = getNearestIndex();
+          if (Math.abs(shortestDelta(idx, activeIdx, items.length)) > 0.35 && items.length > 1) {
+            goTo(idx);
+          } else {
+            openViewer(items, idx);
+          }
+        });
+
+        sceneEl.appendChild(btn);
+        return btn;
+      });
+      notifyChange();
+      schedule();
+    }
+
+    function shortestDelta(i, pos, len) {
+      if (len <= 1) return 0;
+      var d = i - pos;
+      while (d > len / 2) d -= len;
+      while (d < -len / 2) d += len;
+      return d;
+    }
+
+    function getNearestIndex() {
+      var len = items.length;
+      if (!len) return 0;
+      return ((Math.round(target) % len) + len) % len;
+    }
+
+    function notifyChange() {
+      if (opts && typeof opts.onChange === 'function' && items.length) {
+        opts.onChange(getNearestIndex(), items);
+      }
+    }
+
+    function goTo(idx) {
+      var len = items.length;
+      if (len <= 1) return;
+      var curMod = ((target % len) + len) % len;
+      var d = idx - curMod;
+      if (d > len / 2) d -= len;
+      if (d < -len / 2) d += len;
+      target += d;
+      notifyChange();
+      schedule();
+    }
+
+    function step(dir) {
+      if (items.length <= 1) return;
+      target += dir;
+      notifyChange();
+      schedule();
+    }
+
+    function render() {
+      var len = items.length;
+      if (!len) return;
+      var w = stageEl.clientWidth || window.innerWidth;
+      var cardW = cards[0] ? cards[0].offsetWidth : 240;
+      var spacing = Math.max(cardW * 0.92, Math.min(w * 0.25, cardW * 1.18));
+
+      for (var i = 0; i < len; i++) {
+        var d = shortestDelta(i, current, len);
+        var absD = Math.abs(d);
+        var card = cards[i];
+
+        if (absD > 3.6) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          continue;
+        }
+
+        var x = d * spacing;
+        var z = reducedMotion ? 0 : -absD * absD * 68;
+        var y = reducedMotion ? 0 : absD * absD * 6;
+        var ry = reducedMotion ? 0 : Math.max(-28, Math.min(28, -d * 13));
+        var scale = Math.max(0.72, 1.04 - absD * 0.085);
+        var opacity = Math.max(0, 1 - absD * 0.26);
+
+        card.style.transform =
+          'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, ' + z.toFixed(1) + 'px) ' +
+          'rotateY(' + ry.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(100 - Math.round(absD * 10));
+        card.style.pointerEvents = absD < 2.8 ? 'auto' : 'none';
+      }
+    }
+
+    function tick() {
+      var diff = target - current;
+      if (Math.abs(diff) < 0.002) {
+        current = target;
+        render();
+        rafId = null;
+        return;
+      }
+      current += diff * (reducedMotion ? 1 : 0.14);
+      render();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function schedule() {
+      if (rafId === null) rafId = requestAnimationFrame(tick);
+    }
+
+    /* Pointer drag */
+    stageEl.addEventListener('pointerdown', function (e) {
+      if (items.length <= 1) return;
+      dragging = true;
+      dragMoved = 0;
+      dragStartX = e.clientX;
+      dragStartPos = target;
+      stageEl.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - dragStartX;
+      dragMoved = Math.max(dragMoved, Math.abs(dx));
+      target = dragStartPos - dx / 260;
+      schedule();
+    });
+
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      stageEl.classList.remove('is-dragging');
+      target = Math.round(target);
+      notifyChange();
+      schedule();
+    });
+
+    /* Wheel scroll */
+    stageEl.addEventListener('wheel', function (e) {
+      if (items.length <= 1) return;
+      var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) < 4) return;
+      e.preventDefault();
+      target += delta / 380;
+      notifyChange();
+      schedule();
+    }, { passive: false });
+
+    /* Keyboard */
+    stageEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openViewer(items, getNearestIndex());
+      }
+    });
+
+    return {
+      load: buildCards,
+      step: step,
+      resize: function () { render(); }
+    };
+  }
+
+  /* Mount Home Orbit */
+  var homeOrbit = createOrbit(
+    document.getElementById('homeStage'),
+    document.getElementById('homeScene'),
+    {}
+  );
+  homeOrbit.load(homeMedia);
+  document.getElementById('homePrev').addEventListener('click', function () { homeOrbit.step(-1); });
+  document.getElementById('homeNext').addEventListener('click', function () { homeOrbit.step(1); });
+
+  /* Mount Gallery Orbit */
+  var galleryTitle = document.getElementById('galleryTitle');
+  var galleryCount = document.getElementById('galleryCount');
+  var galleryOrbit = createOrbit(
+    document.getElementById('galleryStage'),
+    document.getElementById('galleryScene'),
+    {
+      onChange: function (idx, list) {
+        if (!list.length) return;
+        galleryTitle.textContent = list[idx].title;
+        galleryCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+      }
+    }
+  );
+  galleryOrbit.load(galleryCatalog.editorial);
+  document.getElementById('galleryPrev').addEventListener('click', function () { galleryOrbit.step(-1); });
+  document.getElementById('galleryNext').addEventListener('click', function () { galleryOrbit.step(1); });
+
+  document.querySelectorAll('.gallery-filters button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-cat');
+      document.querySelectorAll('.gallery-filters button').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      galleryOrbit.load(galleryCatalog[cat] || []);
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    homeOrbit.resize();
+    galleryOrbit.resize();
+  });
+
+  /* ---------------------------------------------------------
+     4. DIGITALS SLIDER + METRIC/IMPERIAL TOGGLE
+     --------------------------------------------------------- */
+  var digitalFrame = document.getElementById('digitalsFrame');
+  var digitalPagination = document.getElementById('digitalPagination');
+  var curDigital = 0;
+
+  var digitalSlides = digitalsMedia.map(function (item, idx) {
+    var fig = document.createElement('figure');
+    fig.className = 'digital-slide';
+    fig.hidden = idx !== 0;
+    fig.innerHTML = '<button type="button" aria-label="Enlarge ' + item.title + '"><img src="' + item.src + '" alt="' + item.alt + '" decoding="async"></button>';
+    fig.querySelector('button').addEventListener('click', function () {
+      openViewer(digitalsMedia, idx);
+    });
+    digitalFrame.appendChild(fig);
+
+    var pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.textContent = String(idx + 1).padStart(2, '0');
+    pBtn.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+    pBtn.addEventListener('click', function () { setDigital(idx); });
+    digitalPagination.appendChild(pBtn);
+
+    return { fig: fig, btn: pBtn };
+  });
+
+  function setDigital(idx) {
+    curDigital = (idx + digitalsMedia.length) % digitalsMedia.length;
+    digitalSlides.forEach(function (s, i) {
+      s.fig.hidden = i !== curDigital;
+      s.btn.setAttribute('aria-current', i === curDigital ? 'true' : 'false');
+    });
+  }
+  document.getElementById('digitalPrev').addEventListener('click', function () { setDigital(curDigital - 1); });
+  document.getElementById('digitalNext').addEventListener('click', function () { setDigital(curDigital + 1); });
+
+  var unitMet = document.getElementById('unitMet');
+  var unitImp = document.getElementById('unitImp');
+  var factValues = document.querySelectorAll('#digitalFacts dd[data-met]');
+  function setUnits(mode) {
+    var isImp = mode === 'imp';
+    unitMet.classList.toggle('active', !isImp);
+    unitImp.classList.toggle('active', isImp);
+    factValues.forEach(function (dd) {
+      dd.textContent = isImp ? dd.getAttribute('data-imp') : dd.getAttribute('data-met');
+    });
+  }
+  unitMet.addEventListener('click', function () { setUnits('met'); });
+  unitImp.addEventListener('click', function () { setUnits('imp'); });
+
+  function printCompCard() {
+    showRoute('digitals', false);
+    setTimeout(function () { window.print(); }, 80);
+  }
+  document.getElementById('printCompBtn').addEventListener('click', printCompCard);
+  document.getElementById('contactPrintBtn').addEventListener('click', printCompCard);
+
+  /* ---------------------------------------------------------
+     5. CONTACT: Copy Email & Dynamic vCard Download
+     --------------------------------------------------------- */
+  var copyFeedback = document.getElementById('copyFeedback');
+  var copyLabel = document.getElementById('copyLabel');
+  var emailText = document.getElementById('emailValue').textContent.trim();
+
+  document.getElementById('copyEmailBtn').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(emailText).then(function () {
+        copyLabel.textContent = 'Copied';
+        copyFeedback.textContent = emailText + ' copied to clipboard.';
+        setTimeout(function () { copyLabel.textContent = 'Copy email'; }, 2200);
+      });
+    } else {
+      copyFeedback.textContent = 'Copy manually: ' + emailText;
+    }
+  });
+
+  document.getElementById('saveVcfBtn').addEventListener('click', function () {
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Anu Avanthika M',
+      'N:M;Anu Avanthika;;;',
+      'TITLE:Model',
+      'EMAIL;TYPE=WORK:' + emailText,
+      'URL:https://www.instagram.com/__.anu_avanthika.__/',
+      'END:VCARD'
+    ].join('\r\n');
+    var blob = new Blob([vcard], { type: 'text/vcard' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Anu-Avanthika-M.vcf';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  /* ---------------------------------------------------------
+     6. FULLSCREEN DARK LIGHTBOX
+     --------------------------------------------------------- */
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var viewerVideo = document.getElementById('viewerVideo');
+  var viewerIndex = document.getElementById('viewerIndex');
+  var viewerCaption = document.getElementById('viewerCaption');
+  var viewerList = [];
+  var viewerPos = 0;
+
+  function renderViewer() {
+    var item = viewerList[viewerPos];
+    if (!item) return;
+    viewerIndex.textContent = String(viewerPos + 1).padStart(2, '0') + ' / ' + String(viewerList.length).padStart(2, '0');
+    viewerCaption.textContent = item.title;
+
+    if (item.type === 'video') {
+      viewerImg.hidden = true;
+      viewerVideo.hidden = false;
+      viewerVideo.src = item.src;
+      if (item.poster) viewerVideo.poster = item.poster;
+      viewerVideo.play().catch(function () {});
+    } else {
+      viewerVideo.pause();
+      viewerVideo.hidden = true;
+      viewerVideo.removeAttribute('src');
+      viewerImg.hidden = false;
+      viewerImg.src = item.src;
+      viewerImg.alt = item.alt;
+    }
+  }
+
+  function openViewer(list, idx) {
+    viewerList = list;
+    viewerPos = idx;
+    renderViewer();
+    if (typeof viewer.showModal === 'function') viewer.showModal();
+    else viewer.setAttribute('open', '');
+  }
+
+  function closeViewer() {
+    viewerVideo.pause();
+    if (typeof viewer.close === 'function') viewer.close();
+    else viewer.removeAttribute('open');
+  }
+
+  document.getElementById('viewerClose').addEventListener('click', closeViewer);
+  document.getElementById('viewerPrev').addEventListener('click', function () {
+    viewerPos = (viewerPos - 1 + viewerList.length) % viewerList.length;
+    renderViewer();
+  });
+  document.getElementById('viewerNext').addEventListener('click', function () {
+    viewerPos = (viewerPos + 1) % viewerList.length;
+    renderViewer();
+  });
+  viewer.addEventListener('click', function (e) {
+    if (e.target === viewer || e.target === document.getElementById('viewerStage')) closeViewer();
+  });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { viewerPos = (viewerPos - 1 + viewerList.length) % viewerList.length; renderViewer(); }
+    if (e.key === 'ArrowRight') { viewerPos = (viewerPos + 1) % viewerList.length; renderViewer(); }
+  });
+  viewer.addEventListener('close', function () { viewerVideo.pause(); });
+
+  /* Initial route */
+  showRoute(location.hash.replace('#', '') || 'home', false);
+})();
+</script>
+</body>
+</html>
